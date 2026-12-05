@@ -151,6 +151,17 @@ static long write_lo(struct longoutRecord *plo)
 static long init_wf(struct waveformRecord * pwf)
 {
    WF_PVT *pvt_p = NULL;  /* Our private data */
+
+   /**
+    * Validate size+type
+    */
+   if (pwf->nelm < sizeof(PDUDIAG_WFD) / sizeof(int) || pwf->ftvl != DBF_ULONG)
+   {
+      recGblRecordError(S_db_badDbrtype, pwf,
+         "devWfPDUDIAG init_wf: nelm too small or bad FTVL");
+      return S_db_badDbrtype;
+   }
+
    /*------------------------------------------------*/
    /*
    ** Only one waveform allowed.
